@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Outil simple et moderne pour redimensionner des images en fonction de dimensions spécifiques et DPI.">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Redimensionner une image - ReDim RDSL</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="card" role="main" aria-label="Outil de redimensionnement d'image">
+    <h1>Redimensionner une image</h1>
+    <p>Choisissez une image, ajustez les dimensions et DPI selon vos besoins, puis générez le PNG final dimensionné avec la position calculée automatiquement.</p>
+
+    <form id="resize-form" aria-describedby="form-description">
+      <div id="form-description" class="sr-only">
+        Formulaire pour redimensionner une image. Sélectionnez une image, entrez la largeur et hauteur en millimètres, puis le DPI souhaité avant de générer l'image.
+      </div>
+
+      <div>
+        <label for="image-input">
+          Image à traiter
+          <input 
+            id="image-input" 
+            type="file" 
+            accept="image/*" 
+            required
+            aria-required="true"
+            aria-describedby="image-help">
+        </label>
+        <small id="image-help" class="sr-only">Sélectionnez un fichier image (PNG, JPG, GIF, WebP, etc.)</small>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="width-mm">
+            Largeur champ (mm)
+            <input 
+              id="width-mm" 
+              type="number" 
+              min="1" 
+              step="1" 
+              value="400" 
+              required
+              aria-required="true"
+              aria-describedby="width-help">
+          </label>
+          <small id="width-help" class="sr-only">Entrez la largeur du champ en millimètres</small>
+        </div>
+
+        <div>
+          <label for="height-mm">
+            Hauteur champ (mm)
+            <input 
+              id="height-mm" 
+              type="number" 
+              min="1" 
+              step="1" 
+              value="400" 
+              required
+              aria-required="true"
+              aria-describedby="height-help">
+          </label>
+          <small id="height-help" class="sr-only">Entrez la hauteur du champ en millimètres</small>
+        </div>
+
+        <div>
+          <label for="dpi">
+            Résolution (DPI)
+            <input 
+              id="dpi" 
+              type="number" 
+              min="1" 
+              step="1" 
+              value="300" 
+              required
+              aria-required="true"
+              aria-describedby="dpi-help">
+          </label>
+          <small id="dpi-help" class="sr-only">Entrez la résolution en points par pouce (DPI)</small>
+        </div>
+      </div>
+
+      <button type="submit" aria-label="Générer l'image redimensionnée">
+        Générer l'image
+      </button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="error" class="status error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    
+    <a 
+      id="download-link" 
+      class="button-link" 
+      hidden
+      role="link"
+      aria-label="Télécharger l'image générée">
+      Télécharger l'image générée
+    </a>
+
+    <section class="preview" id="preview-wrapper" hidden aria-label="Aperçu de l'image générée">
+      <img 
+        id="preview-image" 
+        alt="Aperçu de l'image redimensionnée avec la position et dimensions calculées">
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
